@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Klaviyo signups only work over https -->
+<script>if(location.protocol==='http:'&&/(^|\.)netica\.world$/.test(location.hostname))location.replace('https://www.netica.world'+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NETICA Waitlist</title>
 <meta name="description" content="From &quot;hello&quot; to &quot;follow&quot;. Instantly. Tech-enabled accessories to share your socials and links in style, starting with Y2K bag charms.">
@@ -25,7 +27,7 @@ main{max-width:780px;margin:0 auto;min-height:100vh}
 /* Section headings; fonts picked in the Klaviyo editor still win */
 .klaviyo-form-XBAbj4 h3{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:28px!important}
 /* Once the Klaviyo blocks load, the backup content goes away */
-main:has(.klaviyo-form-XBAbj4 form) #fallback{display:none}
+.klaviyo-form-XBAbj4:not(:empty) ~ #fallback{display:none}
 </style>
 </head>
 <body>
