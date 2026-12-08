@@ -28,6 +28,12 @@ main{max-width:780px;margin:0 auto;min-height:100vh}
 .klaviyo-form-XBAbj4 h3{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:28px!important}
 /* Once the Klaviyo blocks load, the backup content goes away */
 .klaviyo-form-XBAbj4:not(:empty) ~ #fallback{display:none}
+#retry{display:none;text-align:center;padding:60px 26px;line-height:1.5}
+#retry img{width:100px}
+#retry h2{font:700 28px "Cormorant Garamond",Georgia,serif;margin:30px 0 10px}
+#retry a.btn{display:inline-block;margin-top:20px;padding:13px 40px;border-radius:8px;background:#ec977b;color:#fff;font-weight:700;text-decoration:none}
+main.signup-failed .klaviyo-form-XBAbj4{display:none}
+main.signup-failed #retry{display:block}
 </style>
 </head>
 <body>
@@ -41,7 +47,22 @@ main{max-width:780px;margin:0 auto;min-height:100vh}
 <p>We're creating tech-enabled accessories that make it easy to share your socials and links in style, starting with Y2K bag charms.</p>
 <p>To join the waitlist, email <a href="mailto:hello@netica.world">hello@netica.world</a>.</p>
 </div>
+<!-- Shown if a visitor's ad blocker stops the signup from sending -->
+<div id="retry" role="alert">
+<img src="img/logo.png" alt="NETICA">
+<h2>ONE MORE STEP</h2>
+<p>Your browser or ad blocker stopped the signup from going through.<br>You can still join the waitlist here:</p>
+<a class="btn" href="https://manage.kmail-lists.com/subscriptions/subscribe?a=QPhuFP&amp;g=XqkYgy">JOIN THE WAITLIST</a>
+</div>
 </main>
+<script>
+(function(){
+var box=document.querySelector('.klaviyo-form-XBAbj4');
+new MutationObserver(function(){
+if(/an error occurred when submitting/i.test(box.textContent)){document.querySelector('main').classList.add('signup-failed');scrollTo(0,0)}
+}).observe(box,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 <script async src="https://static.klaviyo.com/onsite/js/QPhuFP/klaviyo.js"></script>
 </body>
 </html>
